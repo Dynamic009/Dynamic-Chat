@@ -6,9 +6,9 @@
   "directories": {
     "doc": "docs"
   },
- "scripts": {
-  "start": "node server/server.js"
-},
+  "scripts": {
+    "start": "node server/server.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -17,6 +17,6 @@
     "bcrypt": "^6.0.0",
     "express": "^5.2.1",
     "socket.io": "^4.8.3",
-    "sqlite3": "^6.0.1"
+    "sqlite3": "^5.1.7"
   }
 }
