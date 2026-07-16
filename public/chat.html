@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Chat</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="chat-container">
+<header class="chat-header">
+
+    <h2>🟢 Private Chat</h2>
+    <button id="logoutBtn">Logout</button>
+
+</header>
+     <div id="status">
+    ⚫ Offline
+</div>
+
+<div class="chat-messages">
+
+</div>
+<div id="typingStatus"></div>
+
+<div class="chat-input">
+
+    <button id="emojiBtn">😀</button>
+   
+    <input
+        type="text"
+        id="message"
+        placeholder="Type a message...">
+
+    <button id="sendBtn">
+        Send
+    </button>
+
+</div>
+    </div>
+<script src="/socket.io/socket.io.js"></script>
+    <script src="chat.js"></script>
+
+</body>
+</html>

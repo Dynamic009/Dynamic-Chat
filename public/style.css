@@ -1,0 +1,247 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container{
+    background: #1e1e1e;
+    width: 350px;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+.login-container h1{
+    color: white;
+    margin-bottom: 10px;
+}
+
+.login-container p{
+    color: gray;
+    margin-bottom: 25px;
+}
+input{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+button{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #4CAF50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #45a049;
+}
+input{
+    background: #2c2c2c;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder{
+    color: #999;
+}
+button{
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.02);
+}
+@media (max-width: 500px){
+
+    .login-container{
+
+        width:90%;
+
+    }
+
+}
+.chat-container{
+    width: 400px;
+    height: 650px;
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.chat-header{
+    background: #075E54;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.chat-messages{
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #2b2b2b;
+}
+.chat-input{
+    display: flex;
+    padding: 15px;
+    background: #1e1e1e;
+    gap: 10px;
+}
+.chat-input input{
+    flex: 1;
+}
+.chat-input button{
+    width: 90px;
+}
+.my-message{
+    background: #25D366;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 70%;
+    margin-left: auto;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+.my-message p{
+    margin: 0;
+}
+
+.my-message small{
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    opacity: 0.8;
+    text-align: right;
+}
+.other-message{
+    background: #3a3a3a;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 70%;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.other-message p{
+    margin: 0;
+}
+
+.other-message small{
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    opacity: 0.8;
+}
+.my-message strong,
+.other-message strong{
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+#emojiBtn{
+    width: 50px;
+    font-size: 22px;
+    background: #2c2c2c;
+}
+
+#emojiBtn:hover{
+    background: #444;
+}
+#status{
+    font-size:14px;
+    color:limegreen;
+    margin-top:5px;
+}
+.header-top{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+#logoutBtn{
+
+    padding: 8px 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+.message-top{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+.delete-btn{
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+}
+
+.delete-btn:hover{
+
+    transform: scale(1.2);
+
+}
+#typingStatus{
+
+    height:20px;
+
+    font-size:14px;
+
+    color:#666;
+
+    font-style:italic;
+
+    margin:8px 15px;
+
+}
+.status{
+    color: gray;
+    font-size: 12px;
+    margin-left: 5px;
+}
+.status{
+    color:#8ecdf8;
+    font-size:12px;
+    margin-left:5px;
+}
