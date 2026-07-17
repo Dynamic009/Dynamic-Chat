@@ -79,7 +79,104 @@ app.post("/login", (req, res) => {
 
 });
 
+app.post("/change-password", (req, res) => {
 
+    const { owner, targetUser, currentPassword, newPassword } = req.body;
+
+    if (owner !== "Dynamic") {
+
+        return res.json({
+            success: false,
+            message: "Access Denied"
+        });
+
+    }
+
+    db.get(
+        "SELECT * FROM users WHERE username = ?",
+        [owner],
+        (err, ownerUser) => {
+
+            if (err) {
+
+                return res.json({
+                    success: false,
+                    message: "Server Error"
+                });
+
+            }
+
+            if (!ownerUser) {
+
+                return res.json({
+                    success: false,
+                    message: "Owner Not Found"
+                });
+
+            }
+
+            bcrypt.compare(currentPassword, ownerUser.password, (err, result) => {
+
+                if (err) {
+
+                    return res.json({
+                        success: false,
+                        message: "Server Error"
+                    });
+
+                }
+
+                if (!result) {
+
+                    return res.json({
+                        success: false,
+                        message: "Current Password Incorrect"
+                    });
+
+                }
+
+                bcrypt.hash(newPassword, 10, (err, hash) => {
+
+                    if (err) {
+
+                        return res.json({
+                            success: false,
+                            message: "Server Error"
+                        });
+
+                    }
+
+                    db.run(
+                        "UPDATE users SET password = ? WHERE username = ?",
+                        [hash, targetUser],
+                        function(err) {
+
+                            if (err) {
+
+                                return res.json({
+                                    success: false,
+                                    message: "Database Error"
+                                });
+
+                            }
+
+                            return res.json({
+                                success: true,
+                                message: `${targetUser}'s password updated successfully`
+                            });
+
+                        }
+                    );
+
+                });
+
+            });
+
+        }
+
+    );
+
+});
 // Socket Connection
 io.on("connection", (socket) => {
 

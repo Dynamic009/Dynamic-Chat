@@ -14,7 +14,18 @@
 <header class="chat-header">
 
     <h2>🟢 Private Chat</h2>
-    <button id="logoutBtn">Logout</button>
+
+    <div class="header-buttons">
+
+        <button id="ownerBtn" style="display:none;" title="Settings">
+          ⚙️
+        </button>
+
+        <button id="logoutBtn">
+            Logout
+        </button>
+
+    </div>
 
 </header>
      <div id="status">
@@ -38,6 +49,40 @@
     <button id="sendBtn">
         Send
     </button>
+
+</div>
+<div id="ownerPopup" class="popup" style="display:none;">
+
+    <div class="popup-content">
+
+        <h2>Owner Panel</h2>
+
+        <label>Change Password For:</label>
+
+        <select id="userSelect">
+            <option value="Dynamic">Dynamic</option>
+            <option value="Sid">Sid</option>
+        </select>
+
+        <input type="password" id="currentPassword" placeholder="Current Password">
+
+        <input type="password" id="newPassword" placeholder="New Password">
+
+        <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+
+        <div class="popup-buttons">
+
+            <button id="changePasswordBtn">
+                Change Password
+            </button>
+
+            <button id="closePopupBtn">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
 
 </div>
     </div>

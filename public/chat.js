@@ -11,7 +11,36 @@ const messageInput = document.getElementById("message");
 const chatMessages = document.querySelector(".chat-messages");
 const username = localStorage.getItem("username");
 const typingStatus = document.getElementById("typingStatus");
+const ownerBtn = document.getElementById("ownerBtn");
+const ownerPopup = document.getElementById("ownerPopup");
+const closePopupBtn = document.getElementById("closePopupBtn");
+const changePasswordBtn = document.getElementById("changePasswordBtn");
+const userSelect = document.getElementById("userSelect");
+const currentPassword = document.getElementById("currentPassword");
+const newPassword = document.getElementById("newPassword");
+const confirmPassword = document.getElementById("confirmPassword");
 
+// ----------------------
+// Owner Panel
+// ----------------------
+
+if (username === "Dynamic") {
+
+    ownerBtn.style.display = "block";
+
+}
+
+ownerBtn.addEventListener("click", () => {
+
+    ownerPopup.style.display = "flex";
+
+});
+
+closePopupBtn.addEventListener("click", () => {
+
+    ownerPopup.style.display = "none";
+
+});
 // ----------------------
 // Auto Scroll
 // ----------------------
@@ -273,6 +302,53 @@ socket.on("message seen", (id) => {
     if (status) {
 
         status.textContent = "Seen";
+
+    }
+
+});
+// ----------------------
+// Change Password
+// ----------------------
+
+changePasswordBtn.addEventListener("click", async () => {
+
+    if (newPassword.value !== confirmPassword.value) {
+
+        alert("New passwords do not match.");
+        return;
+
+    }
+
+    const response = await fetch("/change-password", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+            owner: username,
+            targetUser: userSelect.value,
+            currentPassword: currentPassword.value,
+            newPassword: newPassword.value
+
+        })
+
+    });
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    if (data.success) {
+
+        ownerPopup.style.display = "none";
+
+        currentPassword.value = "";
+        newPassword.value = "";
+        confirmPassword.value = "";
 
     }
 
