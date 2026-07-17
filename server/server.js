@@ -14,6 +14,20 @@ let onlineUsers = 0;
 
 // Serve Public Folder
 app.use(express.json());
+app.use(express.json());
+
+app.use((req, res, next) => {
+
+    res.setHeader(
+        "Cache-Control",
+        "no-store, no-cache, must-revalidate, private"
+    );
+
+    next();
+
+});
+
+app.use(express.static(path.join(__dirname, "../public")));
 app.use(express.static(path.join(__dirname, "../public")));
 
 // Home Page

@@ -1,6 +1,15 @@
 if (!localStorage.getItem("username")) {
-    window.location.href = "index.html";
+   window.location.replace("index.html");
 }
+window.addEventListener("pageshow", function () {
+
+    if (!localStorage.getItem("username")) {
+
+        window.location.replace("index.html");
+
+    }
+
+});
 
 const socket = io();
 
