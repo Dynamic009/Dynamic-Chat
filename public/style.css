@@ -1,3 +1,28 @@
+:root{
+
+    --bg:#111317;
+
+    --chat-bg:#1a1d24;
+
+    --message-bg:#252932;
+
+    --primary:#22c55e;
+
+    --primary-dark:#16a34a;
+
+    --header:#075E54;
+
+    --header2:#0b7a65;
+
+    --input:#2b313d;
+
+    --text:#ffffff;
+
+    --secondary:#a1a1aa;
+
+    --border:rgba(255,255,255,.08);
+
+}
 *{
     margin: 0;
     padding: 0;
@@ -92,7 +117,7 @@ button:hover{
 
     height:700px;
 
-    background:#1a1d24;
+  background:var(--chat-bg);
 
     border-radius:22px;
 
@@ -112,11 +137,11 @@ button:hover{
 
     background:linear-gradient(
         135deg,
-        #0b7a65,
-        #075E54
+        var(--header2),
+        var(--header)
     );
 
-    color:white;
+    color:var(--text);
 
     padding:18px 22px;
 
@@ -126,7 +151,7 @@ button:hover{
 
     align-items:center;
 
-    border-bottom:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid var(--border);
 
 }
 .chat-messages{
@@ -137,7 +162,7 @@ button:hover{
 
     overflow-y:auto;
 
-    background:#14171d;
+    background:var(--bg);
 
 }
 .chat-input{
@@ -150,7 +175,7 @@ button:hover{
 
     padding:16px;
 
-    background:#1b1f27;
+   background:var(--chat-bg);
 
     border-top:1px solid rgba(255,255,255,.06);
 
@@ -159,7 +184,7 @@ button:hover{
 
     flex:1;
 
-    background:#2b313d;
+    background:var(--input);
 
     color:white;
 
@@ -196,11 +221,11 @@ button:hover{
 }
 .my-message{
 
-    background:linear-gradient(
-        135deg,
-        #22c55e,
-        #16a34a
-    );
+   background:linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-dark)
+);
 
     color:white;
 
