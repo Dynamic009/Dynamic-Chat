@@ -67,6 +67,9 @@ function isAtBottom() {
 
 function createMessage(data, isMine) {
 
+    // Check BEFORE adding message
+    const shouldScroll = isAtBottom();
+
     const box = document.createElement("div");
 
     box.dataset.id = data.id;
@@ -88,19 +91,19 @@ function createMessage(data, isMine) {
 
         <p>${data.message}</p>
 
-     <small>
-    ${data.time}
-    ${
-        isMine
-        ? ` • <span class="status">${data.status || "Delivered"}</span>`
-        : ""
-    }
-</small>
+        <small>
+            ${data.time}
+            ${
+                isMine
+                ? ` • <span class="status">${data.status || "Delivered"}</span>`
+                : ""
+            }
+        </small>
     `;
 
     chatMessages.appendChild(box);
 
-    if (isAtBottom()) {
+    if (shouldScroll) {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 }
