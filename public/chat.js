@@ -21,6 +21,7 @@ const chatMessages = document.querySelector(".chat-messages");
 const username = localStorage.getItem("username");
 const typingStatus = document.getElementById("typingStatus");
 const ownerBtn = document.getElementById("ownerBtn");
+const passwordSection = document.getElementById("passwordSection");
 const ownerPopup = document.getElementById("ownerPopup");
 const closePopupBtn = document.getElementById("closePopupBtn");
 const changePasswordBtn = document.getElementById("changePasswordBtn");
@@ -32,10 +33,15 @@ const confirmPassword = document.getElementById("confirmPassword");
 // ----------------------
 // Owner Panel
 // ----------------------
+ownerBtn.style.display = "block";
 
-if (username === "Dynamic") {
+if(username === "Dynamic"){
 
-    ownerBtn.style.display = "block";
+    passwordSection.style.display = "block";
+
+}else{
+
+    passwordSection.style.display = "none";
 
 }
 

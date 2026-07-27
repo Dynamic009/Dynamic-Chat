@@ -1,3 +1,5 @@
+const fs = require("fs");
+console.log("Database exists:", fs.existsSync("./database/chat.db"));
 const bcrypt = require("bcrypt");
 const db = require("../database/database");
 const express = require("express");
@@ -214,7 +216,7 @@ io.on("connection", (socket) => {
                 console.log(err.message);
 
             } else {
-
+               
                 socket.emit("chat history", rows);
 
             }
@@ -226,6 +228,7 @@ io.on("connection", (socket) => {
     socket.on("chat message", (data) => {
 
         db.run(
+            
             "INSERT INTO messages(username, message, time, status) VALUES(?, ?, ?, ?)",
             [
                 data.username,
@@ -242,7 +245,6 @@ io.on("connection", (socket) => {
                     return;
 
                 }
-
                data.id = this.lastID;
                 data.status = "Delivered";
 
@@ -251,6 +253,7 @@ io.on("connection", (socket) => {
             }
 
         );
+        
 
     });
 
