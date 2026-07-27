@@ -365,3 +365,147 @@ changePasswordBtn.addEventListener("click", async () => {
     }
 
 });
+function applyTheme(theme){
+
+    const root = document.documentElement;
+
+    const themes = {
+
+        emerald:{
+            bg:"#111317",
+            chat:"#1a1d24",
+            msg:"#252932",
+            primary:"#22c55e",
+            primaryDark:"#16a34a",
+            header:"#075E54",
+            header2:"#0b7a65",
+            input:"#2b313d",
+            text:"#ffffff",
+            secondary:"#a1a1aa",
+            border:"rgba(255,255,255,.08)"
+        },
+
+        ocean:{
+            bg:"#0b1726",
+            chat:"#132235",
+            msg:"#1b2d45",
+            primary:"#38bdf8",
+            primaryDark:"#0284c7",
+            header:"#0369a1",
+            header2:"#0ea5e9",
+            input:"#22354d",
+            text:"#ffffff",
+            secondary:"#9ca3af",
+            border:"rgba(56,189,248,.20)"
+        },
+
+        purple:{
+            bg:"#1b1329",
+            chat:"#26183b",
+            msg:"#32214d",
+            primary:"#a855f7",
+            primaryDark:"#7e22ce",
+            header:"#6b21a8",
+            header2:"#9333ea",
+            input:"#3a2956",
+            text:"#ffffff",
+            secondary:"#c4b5fd",
+            border:"rgba(168,85,247,.20)"
+        },
+
+        crimson:{
+            bg:"#1b1113",
+            chat:"#26171a",
+            msg:"#3b2026",
+            primary:"#ef4444",
+            primaryDark:"#b91c1c",
+            header:"#991b1b",
+            header2:"#dc2626",
+            input:"#402126",
+            text:"#ffffff",
+            secondary:"#fecaca",
+            border:"rgba(239,68,68,.20)"
+        },
+
+        midnight:{
+            bg:"#09090b",
+            chat:"#111827",
+            msg:"#1f2937",
+            primary:"#6b7280",
+            primaryDark:"#374151",
+            header:"#020617",
+            header2:"#111827",
+            input:"#1f2937",
+            text:"#ffffff",
+            secondary:"#9ca3af",
+            border:"rgba(255,255,255,.08)"
+        },
+
+        light:{
+            bg:"#eef2f7",
+            chat:"#ffffff",
+            msg:"#f3f4f6",
+            primary:"#2563eb",
+            primaryDark:"#1d4ed8",
+            header:"#2563eb",
+            header2:"#1e40af",
+            input:"#e5e7eb",
+            text:"#111827",
+            secondary:"#4b5563",
+            border:"rgba(0,0,0,.08)"
+        }
+
+    };
+
+    const t = themes[theme] || themes.emerald;
+
+    root.style.setProperty("--bg", t.bg);
+    root.style.setProperty("--chat-bg", t.chat);
+    root.style.setProperty("--message-bg", t.msg);
+    root.style.setProperty("--primary", t.primary);
+    root.style.setProperty("--primary-dark", t.primaryDark);
+    root.style.setProperty("--header", t.header);
+    root.style.setProperty("--header2", t.header2);
+    root.style.setProperty("--input", t.input);
+    root.style.setProperty("--text", t.text);
+    root.style.setProperty("--secondary", t.secondary);
+    root.style.setProperty("--border", t.border);
+
+    root.style.setProperty("--header-text", t.text);
+    root.style.setProperty("--input-text", t.text);
+    root.style.setProperty("--message-text", t.text);
+
+}
+const themeButtons = document.querySelectorAll(".theme-btn");
+
+const savedTheme = localStorage.getItem("theme") || "emerald";
+
+applyTheme(savedTheme);
+
+themeButtons.forEach(btn => {
+
+    if(btn.dataset.theme === savedTheme){
+
+        btn.classList.add("active");
+
+    }
+
+});
+
+themeButtons.forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        const theme = btn.dataset.theme;
+
+        applyTheme(theme);
+
+        localStorage.setItem("theme", theme);
+
+        themeButtons.forEach(b => b.classList.remove("active"));
+
+        btn.classList.add("active");
+
+    });
+
+});

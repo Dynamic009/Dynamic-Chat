@@ -21,6 +21,18 @@
     --secondary:#a1a1aa;
 
     --border:rgba(255,255,255,.08);
+    --header-text:#ffffff;
+
+    --input-text:#ffffff;
+
+    --message-text:#ffffff;
+    --danger:#ef4444;
+
+    --icon:#cbd5e1;
+
+    --scroll:#4b5563;
+
+    --muted:#9ca3af;
 
 }
 *{
@@ -45,6 +57,7 @@ body{
     align-items:center;
 
     height:100vh;
+    transition: background .4s ease;
 
 }
 
@@ -112,6 +125,10 @@ button:hover{
 
 }
 .chat-container{
+    transition:
+    background .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease;
 
     width:420px;
 
@@ -127,13 +144,14 @@ button:hover{
 
     flex-direction:column;
 
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid var(--border);
 
     box-shadow:
     0 12px 45px rgba(0,0,0,.45);
 
 }
 .chat-header{
+    transition: background .4s ease;
 
     background:linear-gradient(
         135deg,
@@ -141,7 +159,7 @@ button:hover{
         var(--header)
     );
 
-    color:var(--text);
+    color:var(--header-text);
 
     padding:18px 22px;
 
@@ -163,9 +181,13 @@ button:hover{
     overflow-y:auto;
 
     background:var(--bg);
+    transition: background .4s ease;
 
 }
 .chat-input{
+    transition:
+    background .4s ease,
+    border-color .4s ease;
 
     display:flex;
 
@@ -186,7 +208,7 @@ button:hover{
 
     background:var(--input);
 
-    color:white;
+   color:var(--input-text);
 
     border:none;
 
@@ -220,6 +242,9 @@ button:hover{
 
 }
 .my-message{
+    transition:
+    background .4s ease,
+    color .4s ease;
 
    background:linear-gradient(
     135deg,
@@ -227,7 +252,7 @@ button:hover{
     var(--primary-dark)
 );
 
-    color:white;
+    color:var(--message-text);
 
     padding:12px 16px;
 
@@ -266,10 +291,13 @@ button:hover{
 
 }
 .other-message{
+    transition:
+    background .4s ease,
+    color .4s ease;
 
-    background:#252932;
+    background:var(--message-bg);
 
-    color:white;
+    color:var(--message-text);
 
     padding:12px 16px;
 
@@ -301,7 +329,7 @@ button:hover{
 
     font-size:11px;
 
-    color:#9ca3af;
+    color:var(--muted);
 
 }
 .my-message strong,
@@ -324,7 +352,7 @@ button:hover{
 
     border-radius:50%;
 
-    background:#2b313d;
+   background:var(--input);
 
     font-size:22px;
 
@@ -340,12 +368,15 @@ button:hover{
     background: #444;
 }
 #status{
+      transition:
+      background .4s ease,
+      color .4s ease;
 
     padding:10px 18px;
 
-    background:#1b1f27;
+    background:var(--chat-bg);
 
-    color:#a7f3d0;
+   color:var(--primary);
 
     font-size:13px;
 
@@ -391,7 +422,7 @@ button:hover{
 
     border:none;
 
-    color:#cbd5e1;
+    color:var(--icon);
 
     cursor:pointer;
 
@@ -403,7 +434,7 @@ button:hover{
 
 .delete-btn:hover{
 
-    color:#ef4444;
+    color:var(--danger);
 
     transform:scale(1.15);
 
@@ -420,11 +451,6 @@ button:hover{
 
     font-style:italic;
 
-}
-.status{
-    color: gray;
-    font-size: 12px;
-    margin-left: 5px;
 }
 .status{
     color:#8ecdf8;
@@ -451,8 +477,7 @@ button:hover{
     justify-content:center;
     align-items:center;
 
-    background:#ff9800;
-
+    background:var(--primary);
     border:none;
 
     border-radius:50%;
@@ -469,7 +494,7 @@ button:hover{
 
 #ownerBtn:hover{
 
-    background:#e68900;
+    background:var(--primary-dark);
 
     transform:rotate(90deg);
 
@@ -494,7 +519,7 @@ button:hover{
 
     width:350px;
 
-    background:#1f1f1f;
+    background:var(--chat-bg);
 
     padding:25px;
 
@@ -505,6 +530,17 @@ button:hover{
     flex-direction:column;
 
     gap:15px;
+
+}
+.setting-title{
+
+    color:var(--text);
+
+    font-size:18px;
+
+    margin-top:5px;
+
+    margin-bottom:8px;
 
 }
 
@@ -525,7 +561,20 @@ button:hover{
 .popup-content input{
 
     width:100%;
-    padding:10px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--input);
+
+    color:var(--text);
+
+    outline:none;
+
+    font-size:15px;
 
 }
 
@@ -568,11 +617,11 @@ button:hover{
 
     border-radius:50%;
 
-    background:linear-gradient(
-        135deg,
-        #22c55e,
-        #16a34a
-    );
+   background:linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-dark)
+);
 
     display:flex;
 
@@ -593,13 +642,13 @@ button:hover{
 
 .chat-messages::-webkit-scrollbar-track{
 
-    background:#1b1f27;
+    background:var(--chat-bg);
 
 }
 
 .chat-messages::-webkit-scrollbar-thumb{
 
-    background:#4b5563;
+    background:var(--scroll);
 
     border-radius:10px;
 
@@ -607,7 +656,7 @@ button:hover{
 
 .chat-messages::-webkit-scrollbar-thumb:hover{
 
-    background:#22c55e;
+    background:var(--primary);
 
 }
 button{
@@ -622,5 +671,86 @@ button{
 button:active{
 
     transform:scale(.95);
+
+}
+.theme-picker{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:14px;
+
+    margin:15px 0 25px;
+
+}
+
+.theme-btn{
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    border:3px solid transparent;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    padding:0;
+
+}
+
+.theme-btn:hover{
+
+    transform:scale(1.15);
+
+}
+
+.theme-btn.active{
+
+    border-color:white;
+
+    transform:scale(1.2);
+
+}
+
+.emerald{
+
+    background:#22c55e;
+
+}
+
+.ocean{
+
+    background:#0ea5e9;
+
+}
+
+.purple{
+
+    background:#9333ea;
+
+}
+
+.crimson{
+
+    background:#dc2626;
+
+}
+
+.midnight{
+
+    background:#111827;
+
+}
+
+.light{
+
+    background:#f3f4f6;
+
+    border:2px solid #d1d5db;
 
 }
